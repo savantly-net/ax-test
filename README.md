@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Chat Agent with Ax
 
-## Getting Started
+A simple question/answer chat agent built with Next.js and the [Ax library](https://axllm.dev).
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 🤖 AI-powered Q&A using Ax DSPy signatures
+- 🏗️ **Nested objects** and complex structured outputs
+- ⚡ Type-safe AI interactions with TypeScript
+- 🎨 Clean, modern UI with dark mode support
+- 🚀 Edge runtime for fast responses
+- 📊 Rich metadata including confidence, sentiment, and complexity
+
+## Setup
+
+1. **Install dependencies:**
+   ```bash
+   pnpm install
+   ```
+
+2. **Set up your OpenAI API key:**
+   
+   Create a `.env.local` file in the root directory:
+   ```bash
+   OPENAI_APIKEY=your_openai_api_key_here
+   ```
+
+3. **Run the development server:**
+   ```bash
+   pnpm dev
+   ```
+
+4. **Open your browser:**
+   
+   Navigate to [http://localhost:3000](http://localhost:3000)
+
+## How It Works
+
+This app uses the Ax library to create a Q&A agent with **complex structured outputs** using DSPy signatures:
+
+```typescript
+const qaAgent = ax(`
+  question:string "User's question" ->
+  answer:string "Comprehensive answer to the question",
+  confidence:number "Confidence score from 0 to 1",
+  sentiment:class "positive, neutral, negative" "Overall sentiment",
+  relatedTopics:string[] "Related topics or concepts (2-4 items)",
+  keyPoints:string[] "Key takeaways from the answer (2-3 items)",
+  sources:string[] "Suggested sources or references (1-3 items)",
+  followUpQuestions:string[] "Relevant follow-up questions (2-3 items)"
+`);
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The signature defines:
+- **Input**: `question:string` - The user's question
+- **Outputs**: Multiple structured fields including:
+  - `answer` - The main response
+  - `confidence` - How confident the AI is (0-1)
+  - `sentiment` - Classified sentiment (positive/neutral/negative)
+  - `relatedTopics` - Array of related concepts
+  - `keyPoints` - Bullet points of key information
+  - `sources` - Suggested references
+  - `followUpQuestions` - Questions to explore further
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Ax automatically generates optimal prompts and handles the LLM interaction, giving you type-safe, structured AI responses with rich metadata.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
+
+```
+├── app/
+│   ├── api/chat/route.ts      # API endpoint using Ax
+│   ├── components/
+│   │   └── ChatAgent.tsx      # Chat UI component
+│   └── page.tsx               # Homepage
+├── .env.local                 # Your API keys (create this)
+└── package.json
+```
 
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+- [Ax Documentation](https://axllm.dev)
+- [Ax GitHub](https://github.com/ax-llm/ax)
+- [Next.js Documentation](https://nextjs.org/docs)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
